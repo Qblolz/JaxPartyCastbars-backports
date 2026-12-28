@@ -4,6 +4,7 @@
 ## Version: v2.0
 ## Author: Jax, Qblolz (Sirus Reborn adaptation)
 ## SavedVariables: jpcbDB
+## X-Sirus-Update: https://github.com/Qblolz/JaxPartyCastbars-backports/tree/sirus_reborn/JaxPartyCastbars
 Compat.lua
 #@no-lib-strip@
 Embeds.xml
