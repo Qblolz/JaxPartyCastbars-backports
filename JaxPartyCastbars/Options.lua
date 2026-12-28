@@ -23,7 +23,7 @@ function JaxPartyCastBars:SetupOptions()
 		plugins = {},
 		args = {
 			author = {
-			  name = "|cff1fd700Author:|r Jax",
+			  name = "|cff1fd700Author:|r Jax\n|cff808080Sirus Reborn: Qb (qblolz)|r",
 			  type = "description"
 			},
 			version = {
@@ -115,8 +115,17 @@ function JaxPartyCastBars:SetupOptions()
 						type = "header",
 						name = ""
 					},
-					showBtn = {
+					selfCasts = {
 						order = 9,
+						width = "full",
+						name = "Show my own casts",
+						desc = "Shows player casts on the solo SRF/compact party frame.",
+						type = "toggle",
+						get = function(info) return self.db.profile.selfCasts == true end,
+						set = function(info, val) self.db.profile.selfCasts = val; JPC:UpdateBars(); end
+					},
+					showBtn = {
+						order = 10,
 						width = "full",
 						name = "Test Mode (only in party)",
 						desc = "Shows a fake cast bar for the current raid frames shown",
@@ -129,7 +138,16 @@ function JaxPartyCastBars:SetupOptions()
 		}
 	}
 	LibStub("AceConfig-3.0"):RegisterOptionsTable("|cff1fd700JaxPartyCastBars|r", self.options)
-	LibStub("AceConfigDialog-3.0"):AddToBlizOptions("|cff1fd700JaxPartyCastBars|r", "|cff1fd700JaxPartyCastBars|r")
-	self:RegisterChatCommand("jpcb", function() InterfaceOptionsFrame_OpenToCategory("|cff1fd700JaxPartyCastBars|r") InterfaceOptionsFrame_OpenToCategory("|cff1fd700JaxPartyCastBars|r") end)
-	self:RegisterChatCommand("jaxpartycastbars", function() InterfaceOptionsFrame_OpenToCategory("|cff1fd700JaxPartyCastBars|r") InterfaceOptionsFrame_OpenToCategory("|cff1fd700JaxPartyCastBars|r") end)
+	-- The client's Settings backend can be broken (SettingsInbound nil); fail softly.
+	pcall(function()
+		LibStub("AceConfigDialog-3.0"):AddToBlizOptions("|cff1fd700JaxPartyCastBars|r", "|cff1fd700JaxPartyCastBars|r")
+	end)
+	local function OpenJPCBOptions()
+		pcall(function()
+			InterfaceOptionsFrame_OpenToCategory("|cff1fd700JaxPartyCastBars|r")
+			InterfaceOptionsFrame_OpenToCategory("|cff1fd700JaxPartyCastBars|r")
+		end)
+	end
+	self:RegisterChatCommand("jpcb", OpenJPCBOptions)
+	self:RegisterChatCommand("jaxpartycastbars", OpenJPCBOptions)
 end

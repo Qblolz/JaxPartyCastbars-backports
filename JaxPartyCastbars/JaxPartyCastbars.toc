@@ -2,7 +2,7 @@
 ## Title: JaxPartyCastbars
 ## Notes: Adds Party Frame Cast Bars attached to raid frames
 ## Version: v2.0
-## Author: Jax
+## Author: Jax, Qblolz (Sirus Reborn adaptation)
 ## SavedVariables: jpcbDB
 Compat.lua
 #@no-lib-strip@
