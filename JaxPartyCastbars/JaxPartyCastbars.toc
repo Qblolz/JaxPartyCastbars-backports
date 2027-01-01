@@ -1,4 +1,5 @@
 ## Interface: 50400
+## X-SIRUS-VERSION: 1
 ## Title: JaxPartyCastbars
 ## Notes: Adds Party Frame Cast Bars attached to raid frames
 ## Version: v2.0
